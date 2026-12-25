@@ -21,9 +21,6 @@ from django.contrib.auth.models import User
 
 # class PostComment(models.Model):
 #     post = models.ForeignKey(Post, default=None, on_delete=models.CASCADE, related_name='comment')
-    
-from django.db import models
-from django.contrib.auth.models import User
 
 # class definition for tags
 class Tag(models.Model):
