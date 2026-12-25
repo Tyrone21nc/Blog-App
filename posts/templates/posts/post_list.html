@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Django Blog</title>
+    <title>Romain's Django Blog</title>
     <style>
         /* Dark1 is also the dark palette for System. */
         html.dark {
@@ -85,7 +85,7 @@
     <header class="bg-white shadow-sm border-b border-gray-200 py-6 mb-8 dark:bg-[var(--surface)] dark:border-[color:var(--line)] motion-safe:transition-colors">
         <div class="max-w-3xl mx-auto px-4 flex justify-between flex-wrap gap-3 items-center">
             <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight dark:text-white">
-                <a href="{% url 'post_list' %}" class="hover:text-indigo-600 transition dark:hover:text-[color:var(--accent)]">My Django Blog</a>
+                <a href="{% url 'post_list' %}" class="hover:text-indigo-600 transition dark:hover:text-[color:var(--accent)]">Romain's Django Blog</a>
             </h1>
             <!-- Requires constant reload for current time -->
             <!-- <p class="text-gray-500 text-sm mt-2">{% now "m/d/Y" %} - {% now "h:i A T" %}</p> -->
@@ -95,9 +95,9 @@
                     class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium dark:bg-[var(--surface)] dark:border-[color:var(--line)] dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-400">
                 <option value="system">💻 System</option>
                 <option value="light">☀️ Light</option>
-                <option value="dark1">⚫ Dark1 (Black)</option>
-                <option value="dark2">🟢 Dark2 (Green)</option>
-                <option value="dark3">🔵 Dark3 (Navy)</option>
+                <option value="dark1">Dark 1 (Black)</option>
+                <option value="dark2">Dark 2 (Green)</option>
+                <option value="dark3">Dark 3 (Navy)</option>
             </select>
         </div>
     </header>

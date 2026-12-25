@@ -3,48 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ post.title }} - My Django Blog</title>
+    <title>{{ post.title }} - Romain's Django Blog</title>
+    <style>
+        /* Dark1 is also the dark palette for System. */
+        html.dark {
+            color-scheme: dark;
+            --page: #000000;
+            --surface: #131315;
+            --line: #36363c;
+            --accent: #a5b4fc;
+            --accent-hover: #c7d2fe;
+            background-color: var(--page);
+        }
+        html.dark[data-theme="dark2"] {
+            --page: #031710;
+            --surface: #0b2a20;
+            --line: #235743;
+            --accent: #6ee7b7;
+            --accent-hover: #a7f3d0;
+        }
+        html.dark[data-theme="dark3"] {
+            --page: #050e22;
+            --surface: #10203c;
+            --line: #2c456a;
+            --accent: #7dd3fc;
+            --accent-hover: #bae6fd;
+        }
+    </style>
+    <script>
+        // Apply the preference before the page renders. Keep System as a separate choice.
+        (() => {
+            const key = 'blog-theme';
+            const root = document.documentElement;
+            const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+            let preference = 'system';
+
+            try {
+                const saved = localStorage.getItem(key);
+                if (['light', 'dark1', 'dark2', 'dark3'].includes(saved)) {
+                    preference = saved;
+                }
+            } catch {
+                // The selector still works when browser storage is unavailable.
+            }
+
+            function applyTheme() {
+                const theme = preference === 'system'
+                    ? (systemDark.matches ? 'dark1' : 'light')
+                    : preference;
+                root.dataset.theme = theme;
+                root.classList.toggle('dark', theme !== 'light');
+            }
+
+            applyTheme();
+            systemDark.addEventListener('change', () => {
+                if (preference === 'system') applyTheme();
+            });
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const picker = document.getElementById('theme-picker');
+                picker.value = preference;
+                picker.addEventListener('change', () => {
+                    preference = picker.value;
+                    applyTheme();
+                    try {
+                        localStorage.setItem(key, preference);
+                    } catch {
+                        // Keep the current selection for this page.
+                    }
+                });
+            });
+        })();
+    </script>
     <!-- Tailwind CSS CDN for modern UI -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+    </script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+<body class="bg-gray-50 text-gray-800 font-sans antialiased dark:bg-[var(--page)] dark:text-gray-100 motion-safe:transition-colors">
 
     <!-- Navigation Header -->
-    <header class="bg-white shadow-sm border-b border-gray-200 py-6 mb-8">
-        <div class="max-w-3xl mx-auto px-4">
-            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
-                <a href="{% url 'post_list' %}" class="hover:text-blue-600 transition">My Django Blog</a>
+    <header class="bg-white shadow-sm border-b border-gray-200 py-6 mb-8 dark:bg-[var(--surface)] dark:border-[color:var(--line)] motion-safe:transition-colors">
+        <div class="max-w-3xl mx-auto px-4 flex justify-between flex-wrap gap-3 items-center">
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight dark:text-white">
+                <a href="{% url 'post_list' %}" class="hover:text-blue-600 transition dark:hover:text-[color:var(--accent)]">Romain's Django Blog</a>
             </h1>
+            <select id="theme-picker" aria-label="Theme"
+                    class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium dark:bg-[var(--surface)] dark:border-[color:var(--line)] dark:text-white focus-visible:ring-2 focus-visible:ring-indigo-400">
+                <option value="system">💻 System</option>
+                <option value="light">☀️ Light</option>
+                <option value="dark1">Dark1 (Black)</option>
+                <option value="dark2">Dark2 (Green)</option>
+                <option value="dark3">Dark3 (Navy)</option>
+            </select>
         </div>
     </header>
 
     <!-- Main Content Container -->
     <main class="max-w-3xl mx-auto px-4 pb-16">
-        
+
         <!-- Back Button -->
         <div class="mb-6">
-            <a href="{% url 'post_list' %}" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+            <a href="{% url 'post_list' %}" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 transition dark:text-[color:var(--accent)] dark:hover:text-[color:var(--accent-hover)]">
                 &larr; Back to all posts
             </a>
         </div>
 
         <!-- Post Detail Article Card -->
-        <article class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-10">
-            
+        <article class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-10 dark:bg-[var(--surface)] dark:border-[color:var(--line)] motion-safe:transition-colors">
+
             <!-- Post Title -->
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 leading-tight">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 leading-tight dark:text-white">
                 {{ post.title }}
             </h1>
-            
+
             <!-- Metadata (Author & Date) -->
-            <div class="flex items-center text-sm text-gray-500 mb-8 pb-6 border-b border-gray-100 space-x-2">
-                <span class="font-medium text-gray-700">Published by {{ post.author }}</span>
+            <div class="flex items-center text-sm text-gray-500 mb-8 pb-6 border-b border-gray-100 space-x-2 dark:text-gray-400 dark:border-[color:var(--line)]">
+                <span class="font-medium text-gray-700 dark:text-gray-200">Published by {{ post.author }}</span>
                 <span>&bull;</span>
                 <time datetime="{{ post.created_at }}">{{ post.created_at }}</time>
             </div>
 
             <!-- Full Body Text -->
-            <div class="text-gray-700 text-lg leading-relaxed whitespace-pre-line space-y-4">
+            <div class="text-gray-700 text-lg leading-relaxed whitespace-pre-line space-y-4 dark:text-gray-200">
                 {{ post.body }}
             </div>
 
